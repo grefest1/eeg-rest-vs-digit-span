@@ -2,11 +2,11 @@
 
 **A visual machine learning experiment using electroencephalography (EEG).**
 
+**[Play Signal Lab in your browser](https://signal-lab-eeg.closedalbatross6.chatgpt.site)** · No downloads or sign-in.
+
 Imagine you have two short recordings from the same person. One was taken while they rested with their eyes closed. The other came from a session where they listened to strings of digits and sometimes repeated them back. Could a simple model tell the recordings apart? And if it could, **what would it have learned?**
 
 ![Illustration: two simulated signal traces, one for eyes-closed rest and one for the digit-span session. Differences may reflect more than memory.](docs/overview.svg)
-
-**[Play Signal Lab in your browser](https://signal-lab-eeg.closedalbatross6.chatgpt.site)** · No downloads or sign-in.
 
 ## Why this matters
 
