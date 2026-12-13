@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="412" viewBox="0 0 1120 412" role="img" aria-labelledby="t d">
 <title id="t">Which clue did the model learn?</title><desc id="d">Two invented traces illustrate the two recording conditions. The traces are not measurements or results.</desc>
-<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e2daf0" stroke-width="1"/></pattern></defs>
-<rect width="1120" height="412" rx="25" fill="#f5f1fc"/>
-<g font-family="system-ui,sans-serif" fill="#251f37">
-<text x="44" y="54" font-size="20" font-weight="700" fill="#58439c">SIGNAL LAB · ILLUSTRATION</text>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#eedce3" stroke-width="1"/></pattern></defs>
+<rect width="1120" height="412" rx="25" fill="#f9edf2"/>
+<g font-family="system-ui,sans-serif" fill="#31232e">
+<text x="44" y="54" font-size="20" font-weight="700" fill="#764059">SIGNAL LAB · ILLUSTRATION</text>
 <text x="44" y="111" font-size="43" font-weight="750">Which clue did the model learn?</text>
-<rect x="44" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#c9c0df"/>
-<rect x="578" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#c9c0df"/>
+<rect x="44" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#dbbec9"/>
+<rect x="578" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#dbbec9"/>
 <text x="64" y="180" font-size="26">Eyes-closed rest</text><text x="598" y="180" font-size="26">Digit-span session</text>
-<path d="M64 249 q14 -45 28 0 t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#58439c" stroke-width="3"/>
-<path d="M598 249 l14 -10 7 23 14 -36 13 20 9 -11 14 17 9 9 16 -46 9 24 10 3 7 19 11 -34 14 28 14 -20 14 26 8 -15 15 2 9 -36 9 33 13 -13 14 18 10 -12 10 32 11 -42 9 9 11 5 14 -22 14 41 12 -26 14 16 14 -33 13 15 11 32 9 -12 15 -27 13 15 14 -12 13 17" fill="none" stroke="#8d4c32" stroke-width="3"/>
-<text x="44" y="367" font-size="22" fill="#514966">Simulated signals for illustration only. No measured data or model scores.</text>
+<path d="M64 249 q14 -45 28 0 t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#764059" stroke-width="3"/>
+<path d="M598 249 l14 -10 7 23 14 -36 13 20 9 -11 14 17 9 9 16 -46 9 24 10 3 7 19 11 -34 14 28 14 -20 14 26 8 -15 15 2 9 -36 9 33 13 -13 14 18 10 -12 10 32 11 -42 9 9 11 5 14 -22 14 41 12 -26 14 16 14 -33 13 15 11 32 9 -12 15 -27 13 15 14 -12 13 17" fill="none" stroke="#8a4b27" stroke-width="3"/>
+<text x="44" y="367" font-size="22" fill="#5d4854">Simulated signals for illustration only. No measured data or model scores.</text>
 </g></svg>
