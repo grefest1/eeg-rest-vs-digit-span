@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Lab | Rest or a digit-span session?</title>
+<meta name="description" content="Compare simulated brain-wave recordings and discover why classifying a recording isn't the same as detecting memory.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1b20;color:#f3f7f4;font:1rem/1.6 system-ui,sans-serif}main{width:min(1010px,92%);margin:auto;padding:2.5rem 0 4rem}h1,h2,p{margin:0 0 .85rem}h1{max-width:17ch;font-size:clamp(2.55rem,7vw,5.1rem);line-height:1.03;letter-spacing:-.06em}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25}p{max-width:67ch}.eyebrow{color:#93e9ce;font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:.89rem}.intro{font-size:1.15rem;color:#d0dddf}.play{margin:2rem 0 1rem;border:1px solid #395459;border-radius:20px;background:#17282e;padding:clamp(1rem,4vw,2rem)}.plots,.answers,.critique{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.plots{margin:1rem 0}.chart{border-radius:10px;border:1px solid #395459;overflow:hidden;margin:0;background:#101f25}.chart figcaption{padding:.75rem 1rem;font-weight:700}.chart svg{width:100%;height:auto;display:block}.control{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0}button{font:inherit;font-weight:700;border:1px solid #658486;border-radius:8px;background:#243b41;color:#fff;padding:.53rem .85rem;cursor:pointer}button.pick{background:#93e9ce;color:#112922;border-color:#93e9ce}button:hover:not(:disabled){filter:brightness(1.1)}button:disabled{opacity:.6;cursor:default}a{color:#93e9ce;text-underline-offset:.22em}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffd394;outline-offset:4px}.hint,.status{color:#c5d7db}.status:empty{display:none}.status{margin:1rem 0 0;padding:.8rem;border-left:3px solid #ffd394;background:#122127}.critique article{border-top:1px solid #395459;padding:1rem 0}.critique{margin-top:2rem}footer{border-top:1px solid #395459;padding-top:1rem}details{margin:1.15rem 0}summary{cursor:pointer;font-weight:700;color:#ffd394}@media(max-width:600px){main{padding-top:1.5rem}.plots,.answers,.critique{grid-template-columns:1fr;gap:.55rem}}
+</style></head>
+<body><main>
+<header><p class="eyebrow">Signal Lab / An interactive research explainer</p><h1>What gave the signal away?</h1><p class="intro">Can you tell an eyes-closed rest recording from a session involving digit recall? Try it yourself, then see why getting it right doesn’t prove you found a signal for memory.</p><p>Electroencephalography (EEG) measures tiny changes in electrical voltage at the scalp. The research notebook asks whether a machine learning model can distinguish two recording conditions on people it hasn’t seen before.</p></header>
+<section class="play" aria-labelledby="trial">
+<p class="eyebrow" id="round">Round 1 of 3</p><h2 id="trial">Which trace represents eyes-closed rest?</h2>
+<p id="prompt">Look for a steadier rhythm in one trace. These two-second examples are <strong>simulated, not real recordings</strong>.</p>
+<div class="plots">
+<figure class="chart"><figcaption id="labelA">Trace A</figcaption><svg id="chartA" viewBox="0 0 450 145" role="img" aria-label="Simulated Trace A"></svg></figure>
+<figure class="chart"><figcaption id="labelB">Trace B</figcaption><svg id="chartB" viewBox="0 0 450 145" role="img" aria-label="Simulated Trace B"></svg></figure>
+</div>
+<p class="hint" id="band">Both traces are drawn on the same illustrative scale (no physical units).</p>
+<div class="answers"><button type="button" class="pick" id="pickA">Trace A is rest</button><button type="button" class="pick" id="pickB">Trace B is rest</button></div>
+<div class="control"><button type="button" id="alpha" aria-pressed="false">Hide the simulated alpha rhythm</button><button type="button" id="next" disabled>Next round</button></div>
+<p class="status" id="result" role="status" aria-live="polite"></p>
+<noscript><p>JavaScript is required for the interactive rounds. You can still read the project and its limitations below.</p></noscript>
+</section>
+<div class="critique">
+<article><p class="eyebrow">The easy clue</p><h2>Closed eyes change the signal</h2><p>A rhythm called alpha can be stronger in eyes-closed rest. A classifier could use that clue even if it learned nothing about the act of remembering. Speech, movement, sound and session order are other possible clues.</p></article>
+<article><p class="eyebrow">A better experiment</p><h2>Keep the task, change one thing</h2><p>Compare trials where people memorize digits with trials where they only listen. Use the same list length and the same phase of the trial, and test on people outside the training set.</p></article>
+</div>
+<details><summary>What is different about the real notebook?</summary><p>It extracts frequency-band features from paired public recordings, fits a simple classifier, and groups the test split by participant. The toggle above literally switches off an invented wave. In the notebook, omitting the explicit alpha feature does not necessarily remove its indirect effect on the other relative-power features.</p><p>No real-data accuracy is reported. Your guesses here are for learning, not an EEG or memory test.</p></details>
+<footer><p><a href="https://github.com/grefest1/eeg-rest-vs-digit-span">Research project and limitations</a> · <a href="https://github.com/grefest1/eeg-rest-vs-digit-span/blob/main/EEG_Rest_vs_Digit_Span.ipynb">Open the Python notebook</a> · <a href="https://openneuro.org/datasets/ds003838/versions/1.0.6">Public research dataset</a></p></footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const rounds=[{rest:'B',a:3,b:6,gain:1},{rest:'A',a:17,b:21,gain:.65},{rest:'B',a:45,b:31,gain:.42}];
+let current=0, muted=false, answered=false, score=0, feedback='';
+const wave=(seed,rest,gain)=>{
+ let pts=[];
+ for(let i=0;i<=400;i++){
+  const t=i/200;
+  const other=9*Math.sin(2*Math.PI*(4.1+seed%4*.5)*t+seed)+6*Math.sin(2*Math.PI*18.5*t+.32*seed)+4*Math.cos(2*Math.PI*26.3*t+.44*seed);
+  const alpha=muted?0:(rest?34*gain:7)*Math.sin(2*Math.PI*10*t+seed*.37);
+  pts.push((25+i).toFixed(0)+','+(66-other-alpha).toFixed(2));
+ }
+ return pts.join(' ');
+};
+function render(){
+ const r=rounds[current];
+ by('round').textContent='Round '+(current+1)+' of '+rounds.length;
+ by('alpha').textContent=muted?'Restore the simulated alpha rhythm':'Hide the simulated alpha rhythm';
+ by('alpha').setAttribute('aria-pressed',String(muted));
+ by('band').textContent=muted?'Alpha rhythm removed from both simulated traces. The scale stays the same.':'Both traces are drawn on the same illustrative scale (no physical units).';
+ for(const k of ['A','B']){
+  const rest=r.rest===k;
+  const desc=answered?'Trace '+k+': '+(rest?'eyes-closed rest':'digit-span session'):'Trace '+k;
+  by('label'+k).textContent=desc;
+  by('chart'+k).setAttribute('aria-label',desc+'. Two seconds of simulated data.');
+  by('chart'+k).innerHTML='<path d="M25 22H425 M25 44H425 M25 66H425 M25 88H425 M25 110H425 M25 22V110 M125 22V110 M225 22V110 M325 22V110 M425 22V110" fill="none" stroke="#354d54"/><polyline points="'+wave(r[k.toLowerCase()],rest,r.gain)+'" fill="none" stroke="'+(k==='A'?'#93e9ce':'#ffd394')+'" stroke-width="2"/><g fill="#c5d7db" font-size="15" font-family="system-ui,sans-serif"><text x="24" y="134">0 seconds</text><text x="215" y="134">1</text><text x="414" y="134">2</text></g>';
+  by('pick'+k).disabled=answered;
+ }
+ by('next').disabled=!answered;
+ by('next').textContent=current===rounds.length-1?'Play again':'Next round';
+ by('result').textContent=feedback;
+}
+function choose(k){
+ if(answered)return;
+ answered=true;
+ const rest=rounds[current].rest;
+ const correct=k===rest;
+ if(correct)score++;
+ feedback=(correct?'You got it. ':'Good guess. ')+'Trace '+rest+' represents eyes-closed rest in this simulation. '+(muted?'The easiest visual clue was switched off.':'Now hide the alpha rhythm and watch what happens to the difference.');
+ if(current===rounds.length-1)feedback+=' You matched '+score+' of '+rounds.length+' simulated examples.';
+ render();
+ by('next').focus();
+}
+by('pickA').addEventListener('click',()=>choose('A'));
+by('pickB').addEventListener('click',()=>choose('B'));
+by('alpha').addEventListener('click',()=>{muted=!muted;render();});
+by('next').addEventListener('click',()=>{
+ if(!answered)return;
+ if(current===rounds.length-1){current=0;score=0;}else current++;
+ muted=false;answered=false;feedback='';render();by('pickA').focus();
+});
+render();
+</script></body></html>

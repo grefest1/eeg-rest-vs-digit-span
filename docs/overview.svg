@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="412" viewBox="0 0 1120 412" role="img" aria-labelledby="t d">
+<title id="t">Which clue did the model learn?</title><desc id="d">Two invented traces illustrate the two recording conditions. The traces are not measurements or results.</desc>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#2b4143" stroke-width="1"/></pattern></defs>
+<rect width="1120" height="412" rx="25" fill="#101e23"/>
+<g font-family="system-ui,sans-serif" fill="#f4f7f4">
+<text x="44" y="54" font-size="20" font-weight="700" fill="#94ead1">SIGNAL LAB · ILLUSTRATION</text>
+<text x="44" y="111" font-size="43" font-weight="750">Which clue did the model learn?</text>
+<rect x="44" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#395457"/>
+<rect x="578" y="143" width="498" height="172" rx="12" fill="url(#grid)" stroke="#395457"/>
+<text x="64" y="180" font-size="26">Eyes-closed rest</text><text x="598" y="180" font-size="26">Digit-span session</text>
+<path d="M64 249 q14 -45 28 0 t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#94ead1" stroke-width="3"/>
+<path d="M598 249 l14 -10 7 23 14 -36 13 20 9 -11 14 17 9 9 16 -46 9 24 10 3 7 19 11 -34 14 28 14 -20 14 26 8 -15 15 2 9 -36 9 33 13 -13 14 18 10 -12 10 32 11 -42 9 9 11 5 14 -22 14 41 12 -26 14 16 14 -33 13 15 11 32 9 -12 15 -27 13 15 14 -12 13 17" fill="none" stroke="#ffd394" stroke-width="3"/>
+<text x="44" y="367" font-size="22" fill="#d0dddf">Simulated signals for illustration only. No measured data or model scores.</text>
+</g></svg>
