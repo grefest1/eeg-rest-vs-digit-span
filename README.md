@@ -6,6 +6,14 @@ Imagine you have two short recordings from the same person. One was taken while 
 
 ![Illustration: two simulated signal traces, one for eyes-closed rest and one for the digit-span session. Differences may reflect more than memory.](docs/overview.svg)
 
+**[Play Signal Lab in your browser](https://signal-lab-eeg.closedalbatross6.chatgpt.site)** · No downloads or sign-in.
+
+## Why this matters
+
+The project asks how to tell whether a model learned a meaningful signal or an easier clue. Imagine a headset that claims to spot concentration. If it mainly reacts to closed eyes, it might mistake a quiet pause for focus. A related problem was demonstrated in [a 2024 study of brain-wave classifiers](https://doi.org/10.3389/fnins.2024.1373515): an evaluation can look much stronger when it tests on clips from the same people it trained on. Testing on new people helps address that problem; it still does not rule out clues such as eye state.
+
+The practical lesson is to test on the people and conditions where a model would actually be used, and to check alternative explanations before making claims about attention or memory. This project illustrates those checks. It does not measure focus, diagnose disease, or validate a headset.
+
 ## Try the experiment
 
 [Get the interactive demo](docs/index.html): use GitHub’s **Download raw file** button, then open the saved HTML file in a browser. No Python or sign-in needed. Compare simulated waves, guess which recording is which, and try to spot the hidden clue. **The demo uses invented signals; it does not run the research model or show its accuracy.**
