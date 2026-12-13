@@ -1,91 +1,108 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Signal Lab | Rest or a digit-span session?</title>
-<meta name="description" content="Compare simulated brain-wave recordings and discover why classifying a recording isn't the same as detecting memory.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Lab · Four missions</title><meta name="description" content="Play four missions about brain signals, misleading clues and real-world machine learning decisions.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f1b20;color:#f3f7f4;font:1rem/1.6 system-ui,sans-serif}main{width:min(1010px,92%);margin:auto;padding:2.5rem 0 4rem}h1,h2,p{margin:0 0 .85rem}h1{max-width:17ch;font-size:clamp(2.55rem,7vw,5.1rem);line-height:1.03;letter-spacing:-.06em}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25}p{max-width:67ch}.eyebrow{color:#93e9ce;font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:.89rem}.intro{font-size:1.15rem;color:#d0dddf}.why{margin:2rem 0 1rem;padding:1.3rem 0 .2rem;border-top:1px solid #395459}.start{display:inline-block;padding:.48rem 0;font-weight:750}.play{margin:2rem 0 1rem;border:1px solid #395459;border-radius:20px;background:#17282e;padding:clamp(1rem,4vw,2rem)}.plots,.answers,.critique{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.plots{margin:1rem 0}.chart{border-radius:10px;border:1px solid #395459;overflow:hidden;margin:0;background:#101f25}.chart figcaption{padding:.75rem 1rem;font-weight:700}.chart svg{width:100%;height:auto;display:block}.control{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1rem 0}button{font:inherit;font-weight:700;border:1px solid #658486;border-radius:8px;background:#243b41;color:#fff;padding:.53rem .85rem;cursor:pointer}button.pick{background:#93e9ce;color:#112922;border-color:#93e9ce}button:hover:not(:disabled){filter:brightness(1.1)}button:disabled{opacity:.6;cursor:default}a{color:#93e9ce;text-underline-offset:.22em}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffd394;outline-offset:4px}.hint,.status{color:#c5d7db}.status:empty{display:none}.status{margin:1rem 0 0;padding:.8rem;border-left:3px solid #ffd394;background:#122127}.critique article{border-top:1px solid #395459;padding:1rem 0}.critique{margin-top:2rem}footer{border-top:1px solid #395459;padding-top:1rem}details{margin:1.15rem 0}summary{cursor:pointer;font-weight:700;color:#ffd394}@media(max-width:600px){main{padding-top:1.5rem}.plots,.answers,.critique{grid-template-columns:1fr;gap:.55rem}}
-</style></head>
-<body><main>
-<header><p class="eyebrow">Signal Lab / An interactive research explainer</p><h1>What gave the signal away?</h1><p class="intro">Can you tell an eyes-closed rest recording from a session involving digit recall? Try it yourself, then see why getting it right doesn’t prove you found a signal for memory.</p><p>Electroencephalography (EEG) measures tiny changes in electrical voltage at the scalp. The research notebook asks whether a machine learning model can distinguish two recording conditions on people it hasn’t seen before.</p></header>
-<p><a class="start" href="#trial">Play the 3-round demo</a></p>
-<section class="why" aria-labelledby="why">
-<p class="eyebrow">Why this matters</p>
-<h2 id="why">A high score can hide the wrong lesson.</h2>
-<p>The goal of this project is to ask whether a machine learning model can distinguish two recording conditions on new people, and to make it easy to see why a correct answer alone does not explain what the model learned.</p>
-<p>Think of a future brain-sensing headset that claims to detect when someone is concentrating. If it has only learned a cue like closed eyes, it might mistake a quiet pause for focus. A related problem already shows up in research: <a href="https://doi.org/10.3389/fnins.2024.1373515">a 2024 study of brain-wave classifiers</a> showed how evaluating on clips from people also seen during training can give an inflated picture of performance on new people. Testing on new people helps with that problem; it still does not rule out a shortcut like eye state.</p>
-<p>This project is a small, transparent example of the checks worth doing before trusting claims about focus, fatigue or memory. It does not measure any of them.</p>
-</section>
-<section class="play" aria-labelledby="trial">
-<p class="eyebrow" id="round">Round 1 of 3</p><h2 id="trial">Which trace represents eyes-closed rest?</h2>
-<p id="prompt">Look for a steadier rhythm in one trace. These two-second examples are <strong>simulated, not real recordings</strong>.</p>
-<div class="plots">
-<figure class="chart"><figcaption id="labelA">Trace A</figcaption><svg id="chartA" viewBox="0 0 450 145" role="img" aria-label="Simulated Trace A"></svg></figure>
-<figure class="chart"><figcaption id="labelB">Trace B</figcaption><svg id="chartB" viewBox="0 0 450 145" role="img" aria-label="Simulated Trace B"></svg></figure>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{--bg:#102025;--panel:#172e33;--glass:#1c343b;--edge:#3d5b62;--ink:#f3f8f3;--muted:#c9dbdb;--mint:#a2eed5;--gold:#ffd28c}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}main{width:min(1040px,91%);margin:auto;padding:2.6rem 0 4rem}h1,h2,h3,p{margin:0 0 .75rem}h1,h2{letter-spacing:-.035em;line-height:1.08}h1{font-size:clamp(2.9rem,8vw,5.5rem);max-width:15ch}h2{font-size:clamp(1.7rem,4.5vw,3rem)}h3{font-size:1.08rem}a{color:var(--mint);text-underline-offset:.22em}p,.prose{max-width:70ch}.eyebrow{color:var(--mint);font-size:.88rem;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.muted{color:var(--muted)}.hero{margin:0 0 1.65rem}.hero>p:not(.eyebrow){font-size:1.1rem}.board{border:1px solid var(--edge);border-radius:22px;background:var(--panel);padding:clamp(.9rem,4vw,2rem)}.bar{display:flex;gap:.55rem;margin:0 0 1.6rem}.bar span{height:5px;flex:1;background:var(--edge);border-radius:6px}.bar .current{background:var(--gold)}.bar .done{background:var(--mint)}.grid,.feedbackGrid,.split{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}.feedbackGrid{grid-template-columns:repeat(3,1fr)}.tile,figure{margin:0;border:1px solid var(--edge);border-radius:13px;background:#102329;overflow:hidden}.tile{padding:1rem}.tile p:last-child{margin-bottom:0}figcaption{padding:.62rem .85rem;font-weight:750}svg{display:block;width:100%;height:auto}button{font:inherit;font-weight:730;color:var(--ink);background:var(--glass);border:1px solid #698b8f;border-radius:9px;padding:.62rem .85rem;cursor:pointer;min-height:44px;text-align:left}button:hover:not(:disabled){filter:brightness(1.15)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button[aria-pressed="true"],button.primary{background:var(--mint);color:#0b2923;border-color:var(--mint)}button:disabled{opacity:.55;cursor:default}.choices{display:grid;gap:.5rem;margin:1rem 0;max-width:46rem}.controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}.badge{color:var(--gold);font-weight:800}.choice-result{color:var(--muted)}.meta{margin-top:1.8rem}.meta section{margin:1.5rem 0}.meta h2{font-size:1.65rem}.chips{display:flex;gap:.38rem;flex-wrap:wrap}.chip{border:1px solid var(--edge);border-radius:100px;padding:.15rem .55rem;white-space:nowrap}.shared{border-color:var(--gold);color:var(--gold)}.route{display:flex;gap:1rem;align-items:center;justify-content:space-between;border:1px solid var(--edge);padding:1rem;border-radius:12px}.routeLine{flex:1;min-width:12px;border-top:2px dashed var(--gold)}.focusTitle:focus{outline:none}.wide{max-width:none}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}footer{margin-top:1.5rem;border-top:1px solid var(--edge);padding-top:1rem}@media(max-width:670px){main{padding-top:1.45rem}.grid,.feedbackGrid{grid-template-columns:1fr}.split .tile{padding:.55rem}.route{gap:.45rem}.route b{font-size:.95rem}}
+</style></head><body><main>
+<header class="hero"><p class="eyebrow">Signal Lab / A mini research game</p><h1>What gave the signal away?</h1><p>Read a brain-wave graph, switch off a clue, and decide whether a model should be trusted outside the lab. No neuroscience background needed.</p><p class="muted">Electroencephalography (EEG) measures tiny voltage changes at the scalp. The game uses simulated traces and fictional decisions grounded in real research and local context.</p></header>
+<section class="board" aria-label="Signal Lab game">
+<div class="bar" id="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div id="mission"><p class="eyebrow" id="counter"></p><h2 id="question" class="focusTitle" tabindex="-1"></h2><p id="brief"></p>
+<div id="visual"></div>
+<div class="choices" id="choices" role="group" aria-label="Choose an observation"></div>
+<button type="button" id="submit" class="primary" disabled>Check my reasoning</button>
 </div>
-<p class="hint" id="band">Both traces are drawn on the same illustrative scale (no physical units).</p>
-<div class="answers"><button type="button" class="pick" id="pickA">Trace A is rest</button><button type="button" class="pick" id="pickB">Trace B is rest</button></div>
-<div class="control"><button type="button" id="alpha" aria-pressed="false">Hide the simulated alpha rhythm</button><button type="button" id="next" disabled>Next round</button></div>
-<p class="status" id="result" role="status" aria-live="polite"></p>
-<noscript><p>JavaScript is required for the interactive rounds. You can still read the project and its limitations below.</p></noscript>
+<div id="answer" hidden><p class="eyebrow" id="verdict"></p><h2 id="revealTitle" class="focusTitle" tabindex="-1"></h2><p class="choice-result" id="chosen"></p>
+<div class="feedbackGrid"><article class="tile"><h3>What it means</h3><p id="meaning"></p></article><article class="tile"><h3>Where it matters</h3><p id="realworld"></p></article><article class="tile"><h3>What you still can’t claim</h3><p id="limits"></p></article></div>
+<div class="controls"><button type="button" id="advance" class="primary"></button><button type="button" id="review">Look at the evidence again</button></div></div>
+<div id="end" hidden><p class="eyebrow">Debrief</p><h2 id="finishTitle" class="focusTitle" tabindex="-1">Your evidence checklist</h2><p id="score"></p><ul><li>Describe the pattern before interpreting it.</li><li>Change one clue and ask what the model could still be using.</li><li>Test on new people and in the setting you claim it works in.</li></ul><button type="button" id="restart" class="primary">Play again</button></div>
+<noscript><p>The game needs JavaScript. The research notes and sources are available below.</p></noscript>
 </section>
-<div class="critique">
-<article><p class="eyebrow">The easy clue</p><h2>Closed eyes change the signal</h2><p>A rhythm called alpha can be stronger in eyes-closed rest. A classifier could use that clue even if it learned nothing about the act of remembering. Speech, movement, sound and session order are other possible clues.</p></article>
-<article><p class="eyebrow">A better experiment</p><h2>Keep the task, change one thing</h2><p>Compare trials where people memorize digits with trials where they only listen. Use the same list length and the same phase of the trial, and test on people outside the training set.</p></article>
-</div>
-<details><summary>What is different about the real notebook?</summary><p>It extracts frequency-band features from paired public recordings, fits a simple classifier, and groups the test split by participant. The toggle above literally switches off an invented wave. In the notebook, omitting the explicit alpha feature does not necessarily remove its indirect effect on the other relative-power features.</p><p>No real-data accuracy is reported. Your guesses here are for learning, not an EEG or memory test.</p></details>
-<footer><p><a href="https://github.com/grefest1/eeg-rest-vs-digit-span">Research project and limitations</a> · <a href="https://github.com/grefest1/eeg-rest-vs-digit-span/blob/main/EEG_Rest_vs_Digit_Span.ipynb">Open the Python notebook</a> · <a href="https://openneuro.org/datasets/ds003838/versions/1.0.6">Public research dataset</a></p></footer>
-</main>
+<div class="meta">
+<section><p class="eyebrow">Why this project exists</p><h2>Accuracy alone cannot tell you why a model is right</h2><p>The project compares two recording conditions: eyes-closed rest and a session that includes listening to and recalling digits. A model could distinguish them by using eye state or speech instead of anything specific to memory. Catching that problem matters before adapting laboratory research to a new task, from studies of learning to tools that claim to help with road safety.</p><p>In the real notebook, training and testing use different participants. This guards against a documented source of overoptimistic results in EEG research. The next study could compare memorizing with listening only, using the same task session and matching the number of digits and the moment being measured.</p>
+<details><summary>Короткая подсказка по-русски</summary><p>Сначала смотри на расстояние между пиками: частота в герцах показывает число колебаний в секунду. Высота линии относится к амплитуде, а не к громкости. Затем убери учебный альфа-ритм, сравни два способа проверки модели и реши, хватит ли таких данных, чтобы предупреждать об усталости за рулём. После каждого ответа откроется экран с разбором. Это учебная игра, не тест на внимание, память или усталость.</p></details>
+</section>
+<section><p class="eyebrow">Real background · fictional scenarios</p><h2>Where the examples come from</h2><ul>
+<li><a href="https://www.gov.kz/org/transport/press/news/details/1268801?lang=ru">Kazakhstan’s Ministry of Transport: road-safety guidance</a>. The road-safety issue is real; the in-game driver-alert proposal is invented.</li>
+<li><a href="https://doi.org/10.3389/fnins.2024.1373515">Study of data leakage in brain-wave classifiers</a>. Some evaluations gave a more optimistic picture when training and test sets shared people.</li>
+<li><a href="https://doi.org/10.1038/s41597-022-01414-2">Original digit-span experiment</a> and its <a href="https://openneuro.org/datasets/ds003838/versions/1.0.6">public dataset</a>. The game does not display these recordings, and the study is not a Kazakhstan field trial.</li>
+</ul></section></div>
+<footer><a href="https://github.com/grefest1/eeg-rest-vs-digit-span">Research repository</a> · <a href="https://github.com/grefest1/eeg-rest-vs-digit-span/blob/main/EEG_Rest_vs_Digit_Span.ipynb">Open the Python notebook</a></footer></main>
 <script>
 'use strict';
-const by=id=>document.getElementById(id);
-const rounds=[{rest:'B',a:3,b:6,gain:1},{rest:'A',a:17,b:21,gain:.65},{rest:'B',a:45,b:31,gain:.42}];
-let current=0, muted=false, answered=false, score=0, feedback='';
-const wave=(seed,rest,gain)=>{
- let pts=[];
- for(let i=0;i<=400;i++){
-  const t=i/200;
-  const other=9*Math.sin(2*Math.PI*(4.1+seed%4*.5)*t+seed)+6*Math.sin(2*Math.PI*18.5*t+.32*seed)+4*Math.cos(2*Math.PI*26.3*t+.44*seed);
-  const alpha=muted?0:(rest?34*gain:7)*Math.sin(2*Math.PI*10*t+seed*.37);
-  pts.push((25+i).toFixed(0)+','+(66-other-alpha).toFixed(2));
+const cases=[{"tag":"Read the trace","title":"Which line has a steadier rhythm?","intro":"Start with what you can see. One line has a regular wiggle; the other mixes several rhythms. Pick the one with the more regular spacing.","kind":"pair","choices":["The teal trace: evenly spaced peaks","The gold trace: mixed spacing","I can already tell who is concentrating"],"correct":0,"headline":"Count cycles, not loudness.","what":"Read the graph from left to right: it covers two seconds. About ten cycles in one second is 10 hertz (Hz), a rate in the alpha band. A taller wave shows a larger signal amplitude, not faster waves or louder sound. Real scalp voltage is often plotted in microvolts (µV); these drawings use an illustrative scale, not measured voltages or decibels.","limit":"A visible rhythm tells you about the signal. By itself, it cannot tell you what someone is thinking.","use":"In a lab, someone reviewing a recording first describes the pattern they can see. Giving it a label like “focused” takes a separate experiment.","wrong":["","The gold line varies more in how far apart its peaks are. Compare it with the spacing of the teal peaks.","A wave lets you describe a pattern, not infer a mental state at a glance."]},{"tag":"Change one clue","title":"What happens when the alpha rhythm is removed?","intro":"Use the switch to remove an invented 10-hertz wave from the same two examples. The recording labels stay the same. What can you conclude if the obvious difference gets smaller?","kind":"toggle","choices":["A classifier could have relied on that rhythm","Removing the rhythm proves the traces show memory","The person’s memory changed when I flipped the switch"],"correct":0,"headline":"The recordings look different. The reason still matters.","what":"The switch subtracts a simulated wave from the drawing; it does not change a participant or run the research model. A regular alpha rhythm can be stronger during eyes-closed rest, so alpha is one possible clue to the recording condition.","limit":"A weaker visual difference does not prove that other clues disappeared. The real notebook only omits explicit alpha features in one comparison; other bands can still carry indirect information.","use":"Imagine a university study in Astana where students rest with eyes closed, then listen to and repeat digits. A model could pick up the change in eye state or speaking, rather than anything specific to memory.","wrong":["","Subtracting one visible component cannot establish what remains or eliminate every other clue.","The toggle changes a drawing, not a person."]},{"tag":"Test it fairly","title":"Would the model work for students it has never seen?","intro":"Imagine a research team in Astana records several clips from each volunteer. Choose how to separate the training clips from the test clips. Use the preview to see which people appear on each side.","kind":"split","choices":["Split by clips, even if the same students appear twice","Keep all clips from each student on one side","Train and score on the same recordings"],"correct":1,"headline":"Hold back whole people, not just clips.","what":"Keeping each participant on one side prevents the model from seeing their other clips during training. This is how the project evaluates recordings from new participants. The cards are a pretend dataset, not research results.","limit":"A fair split still does not show which signal a model relied on. Testing at a new site or with another headset would be a further check if that’s where it will be used.","use":"An Astana lab planning to use its model with volunteers in Almaty should try it on new people there, not just on extra clips from the original volunteers.","wrong":["The same person can leave recognizable patterns in both sets, inflating the score.","","Testing on recordings already seen in training does not tell us how the model performs on new recordings."]},{"tag":"Make a real-world decision","title":"Could this model flag fatigue on the Astana–Karaganda road?","intro":"Imagine a product team proposes putting the rest-versus-task model into a driver alert. Road fatigue is a real concern in Kazakhstan. The product proposal here is fictional. What would you tell the team?","kind":"road","choices":["Use it as is: rest and drowsiness mean the same thing","Treat this as a prototype; test fatigue separately in a simulator","Check that the app looks right, then release it"],"correct":1,"headline":"A new use needs evidence for the new task.","what":"This notebook labels eyes-closed rest and digit-span session recordings. It was not trained on driving or fatigue. A separate study would define fatigue independently of the signal, test with new participants in a controlled simulator, and look at missed alerts as well as false alarms.","limit":"The game and the notebook cannot assess whether a person is safe to drive. The original recordings are not from Kazakhstan and the proposed product is not an existing deployment.","use":"A missed warning and a distracting false alarm are different problems. Before relying on an alert, the team needs evidence about both in the setting where it will be used.","wrong":["A relaxed person sitting with eyes closed is not the same as a drowsy person driving.","","A usable screen does not validate an alert."]}];
+const el=id=>document.getElementById(id);
+const screens=['mission','answer','end'];
+let index=0, selected=-1, muted=false, splitByPerson=false, scores=[];
+const progress=()=>Array.from(el('bar').children).forEach((e,j)=>e.className=scores[j]!==undefined?'done':j===index?'current':'');
+function show(id,focus){
+ screens.forEach(s=>el(s).hidden=s!==id);
+ progress();
+ if(focus) { const target=el(id==='mission'?'question':id==='answer'?'revealTitle':'finishTitle');target.focus({preventScroll:true});target.scrollIntoView({block:'start'}); }
+}
+function plot(kind,isMuted,more){
+ const points=[];
+ for(let i=0;i<=320;i++){
+  const t=i/160;
+  const alpha=isMuted?0:(kind==='regular'?28:5)*Math.sin(2*Math.PI*10*t);
+  const mix=(kind==='regular'?3:11)*Math.sin(2*Math.PI*5.75*t+.28)+(kind==='regular'?1:6)*Math.sin(2*Math.PI*17*t+.72);
+  points.push((42+1.1*i).toFixed(1)+','+(61-alpha-mix).toFixed(2));
  }
- return pts.join(' ');
+ const color=kind==='regular'?'#a2eed5':'#ffd28c';
+ const label=kind==='regular'?(more?'Simulated eyes-closed rest:':'Teal trace:')+' evenly spaced peaks before the toggle':(more?'Simulated digit-span session:':'Gold trace:')+' mixed peak spacing';
+ const shown=isMuted?label+'. The simulated alpha component is removed.':label;
+ return '<svg viewBox="0 0 430 139" role="img" aria-label="'+shown+'"><path d="M42 22H394 M42 42H394 M42 61H394 M42 80H394 M42 100H394 M42 22V100 M218 22V100 M394 22V100" fill="none" stroke="#3d5b62"/><polyline points="'+points.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2"/><g fill="#c9dbdb" font-size="14" font-family="system-ui,sans-serif"><text x="38" y="126">0 s</text><text x="211" y="126">1 s</text><text x="378" y="126">2 s</text><text x="1" y="66">amp.</text></g></svg>';
+}
+function pair(){
+ const fromTask=cases[index].kind==='toggle';
+ return '<figure><figcaption style="color:#a2eed5">'+(fromTask?'Eyes-closed rest · simulated':'Teal trace')+'</figcaption>'+plot('regular',muted,fromTask)+'</figure><figure><figcaption style="color:#ffd28c">'+(fromTask?'Digit-span session · simulated':'Gold trace')+'</figcaption>'+plot('mixed',muted,fromTask)+'</figure>';
+}
+function showSplit(){
+ const chips=(arr,mark)=>arr.map(v=>'<span class="chip'+(mark.includes(v)?' shared':'')+'">'+v+'</span>').join('');
+ const a=splitByPerson?['Student 1','Student 1','Student 2','Student 2']:['Student 1','Student 2','Student 3'];
+ const b=splitByPerson?['Student 3','Student 3','Student 4','Student 4']:['Student 1','Student 2','Student 4'];
+ el('splitVisual').innerHTML='<div class="tile"><h3>Train</h3><div class="chips">'+chips(a,splitByPerson?[]:['Student 1','Student 2'])+'</div></div><div class="tile"><h3>Test</h3><div class="chips">'+chips(b,splitByPerson?[]:['Student 1','Student 2'])+'</div></div>';
+ el('splitNote').textContent=splitByPerson?'There are no shared students. Repeated names represent multiple clips from one person.':'Student 1 and Student 2 appear on both sides. Each chip represents one clip.';
+ el('splitToggle').textContent=splitByPerson?'Preview a split by clips':'Preview a split by students';
+ el('splitToggle').setAttribute('aria-pressed',String(splitByPerson));
+}
+function visuals(){
+ const kind=cases[index].kind,v=el('visual');
+ if(kind==='pair'||kind==='toggle'){
+   v.innerHTML='<div id="plots" class="grid">'+pair()+'</div><p class="muted" id="waveNote">Time runs across the bottom. Vertical height shows illustrative signal amplitude.</p>'+(kind==='toggle'?'<button type="button" id="alpha" aria-pressed="'+muted+'">'+(muted?'Restore the simulated alpha wave':'Remove the simulated alpha wave')+'</button>':'');
+   if(kind==='toggle')el('alpha').onclick=()=>{muted=!muted;el('plots').innerHTML=pair();el('alpha').setAttribute('aria-pressed',String(muted));el('alpha').textContent=muted?'Restore the simulated alpha wave':'Remove the simulated alpha wave';el('waveNote').textContent=muted?'The simulated alpha wave is off. Both traces stay on the same scale.':'The simulated alpha wave is on. Both traces stay on the same scale.';};
+ }else if(kind==='split'){
+   v.innerHTML='<div class="split" id="splitVisual"></div><p class="muted" id="splitNote"></p><button type="button" id="splitToggle" aria-pressed="false"></button>';
+   showSplit();el('splitToggle').onclick=()=>{splitByPerson=!splitByPerson;showSplit();};
+ }else{
+   v.innerHTML='<div class="route" role="img" aria-label="Illustrative route from Astana to Karaganda"><b>Astana</b><span class="routeLine"></span><b>Karaganda</b></div><div class="grid"><div class="tile"><h3>What the notebook sees</h3><p>Rest and digit-span sessions in a lab.</p></div><div class="tile"><h3>What a driver alert would need</h3><p>Evidence that it can detect fatigue in a driving context.</p></div></div>';
+ }
+}
+function render(focus){
+ const c=cases[index];
+ el('counter').textContent='Mission '+(index+1)+' of '+cases.length+' · '+c.tag;
+ el('question').textContent=c.title;el('brief').textContent=c.intro;visuals();
+ const choices=el('choices');choices.replaceChildren();
+ c.choices.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===selected));
+  b.onclick=()=>{selected=i;Array.from(choices.children).forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));el('submit').disabled=false;};choices.append(b);
+ });
+ el('submit').disabled=selected<0;show('mission',focus);
+}
+el('submit').onclick=()=>{
+ if(selected<0)return;
+ const c=cases[index],right=c.correct===selected;
+ if(scores[index]===undefined)scores[index]=right;
+ el('verdict').textContent=right?'Evidence check · good call':'Evidence check · look closer';
+ el('revealTitle').textContent=c.headline;el('chosen').textContent='You chose: '+c.choices[selected]+'.'+(right?'':' '+c.wrong[selected]);
+ el('meaning').textContent=c.what;el('realworld').textContent=c.use;el('limits').textContent=c.limit;
+ el('advance').textContent=index+1===cases.length?'See the debrief':'Go to the next mission';show('answer',true);
 };
-function render(){
- const r=rounds[current];
- by('round').textContent='Round '+(current+1)+' of '+rounds.length;
- by('alpha').textContent=muted?'Restore the simulated alpha rhythm':'Hide the simulated alpha rhythm';
- by('alpha').setAttribute('aria-pressed',String(muted));
- by('band').textContent=muted?'Alpha rhythm removed from both simulated traces. The scale stays the same.':'Both traces are drawn on the same illustrative scale (no physical units).';
- for(const k of ['A','B']){
-  const rest=r.rest===k;
-  const desc=answered?'Trace '+k+': '+(rest?'eyes-closed rest':'digit-span session'):'Trace '+k;
-  by('label'+k).textContent=desc;
-  by('chart'+k).setAttribute('aria-label',desc+'. Two seconds of simulated data.');
-  by('chart'+k).innerHTML='<path d="M25 22H425 M25 44H425 M25 66H425 M25 88H425 M25 110H425 M25 22V110 M125 22V110 M225 22V110 M325 22V110 M425 22V110" fill="none" stroke="#354d54"/><polyline points="'+wave(r[k.toLowerCase()],rest,r.gain)+'" fill="none" stroke="'+(k==='A'?'#93e9ce':'#ffd394')+'" stroke-width="2"/><g fill="#c5d7db" font-size="15" font-family="system-ui,sans-serif"><text x="24" y="134">0 seconds</text><text x="215" y="134">1</text><text x="414" y="134">2</text></g>';
-  by('pick'+k).disabled=answered;
+el('review').onclick=()=>render(true);
+el('advance').onclick=()=>{
+ if(index+1===cases.length){
+  el('score').textContent='First choices: '+scores.filter(Boolean).length+' of '+cases.length+' supported by the evidence. This is a game score, not a measure of memory or attention.';show('end',true);return;
  }
- by('next').disabled=!answered;
- by('next').textContent=current===rounds.length-1?'Play again':'Next round';
- by('result').textContent=feedback;
-}
-function choose(k){
- if(answered)return;
- answered=true;
- const rest=rounds[current].rest;
- const correct=k===rest;
- if(correct)score++;
- feedback=(correct?'You got it. ':'Good guess. ')+'Trace '+rest+' represents eyes-closed rest in this simulation. '+(muted?'The easiest visual clue was switched off.':'Now hide the alpha rhythm and watch what happens to the difference.');
- if(current===rounds.length-1)feedback+=' You matched '+score+' of '+rounds.length+' simulated examples.';
- render();
- by('next').focus();
-}
-by('pickA').addEventListener('click',()=>choose('A'));
-by('pickB').addEventListener('click',()=>choose('B'));
-by('alpha').addEventListener('click',()=>{muted=!muted;render();});
-by('next').addEventListener('click',()=>{
- if(!answered)return;
- if(current===rounds.length-1){current=0;score=0;}else current++;
- muted=false;answered=false;feedback='';render();by('pickA').focus();
-});
-render();
+ index++;selected=-1;muted=false;splitByPerson=false;render(true);
+};
+el('restart').onclick=()=>{index=0;selected=-1;muted=false;splitByPerson=false;scores=[];render(true);};
+render(false);
 </script></body></html>

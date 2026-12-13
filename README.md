@@ -16,6 +16,8 @@ The practical lesson is to test on the people and conditions where a model would
 
 ## Try the experiment
 
+The browser version has four missions: read a two-second trace, remove a simulated rhythm, compare two train/test splits, and decide what evidence a hypothetical fatigue alert would need on the Astana–Karaganda road. Each answer opens a separate explanation screen. The scenarios are fictional; [the road-safety guidance](https://www.gov.kz/org/transport/press/news/details/1268801?lang=ru) and [the research on data leakage](https://doi.org/10.3389/fnins.2024.1373515) are real.
+
 [Get the interactive demo](docs/index.html): use GitHub’s **Download raw file** button, then open the saved HTML file in a browser. No Python or sign-in needed. Compare simulated waves, guess which recording is which, and try to spot the hidden clue. **The demo uses invented signals; it does not run the research model or show its accuracy.**
 
 ### A 30-second challenge, right here on GitHub
