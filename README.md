@@ -8,7 +8,7 @@ Imagine you have two short recordings from the same person. One was taken while 
 
 ## Try the experiment
 
-[Download the interactive demo](https://raw.githubusercontent.com/grefest1/eeg-rest-vs-digit-span/main/docs/index.html) and open the saved HTML file in a browser. No Python or sign-in needed. Compare simulated waves, guess which recording is which, and try to spot the hidden clue. **The demo uses invented signals; it does not run the research model or show its accuracy.**
+[Get the interactive demo](docs/index.html): use GitHub’s **Download raw file** button, then open the saved HTML file in a browser. No Python or sign-in needed. Compare simulated waves, guess which recording is which, and try to spot the hidden clue. **The demo uses invented signals; it does not run the research model or show its accuracy.**
 
 ### A 30-second challenge, right here on GitHub
 
